@@ -75,13 +75,13 @@ def search(base_params: list[tuple[str, str]], pages: int, delay: float) -> list
 
 def write_output(results: list[dict], out: str | None) -> None:
     if out and out.endswith(".csv"):
-        with open(out, "w", newline="") as f:
+        with open(out, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=CSV_FIELDS, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(results)
         print(f"wrote {len(results)} listings to {out}", file=sys.stderr)
     elif out:
-        with open(out, "w") as f:
+        with open(out, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2)
         print(f"wrote {len(results)} listings to {out}", file=sys.stderr)
     else:

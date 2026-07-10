@@ -176,9 +176,9 @@ def run_pipeline(make, model, zip_code="60601", radius="100", pages=5,
     listings = score_listings(listings, float(radius))
 
     prefix = out_prefix or model.replace("-", "_")
-    with open(f"{prefix}_scored.json", "w") as f:
+    with open(f"{prefix}_scored.json", "w", encoding="utf-8") as f:
         json.dump(listings, f, indent=2)
-    with open(f"{prefix}_scored.csv", "w", newline="") as f:
+    with open(f"{prefix}_scored.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS, extrasaction="ignore")
         w.writeheader()
         w.writerows(listings)
